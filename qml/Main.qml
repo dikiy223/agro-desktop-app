@@ -7,46 +7,164 @@ import "pages"
 ApplicationWindow {
     id: window
     objectName: "mainWindow"
-    title: "АгроУчёт · Парк техники"
+
+    title: "АгроПарк"
+
     width: 1050
     height: 720
     minimumWidth: 770
     minimumHeight: 580
+
     visible: true
-    color: "#f4f7f4"
+    color: "#F4F7F4"
+
+    palette.window: "#F4F7F4"
+    palette.windowText: "#263D2D"
+    palette.text: "#263D2D"
+    palette.button: "#E5EDE6"
+    palette.buttonText: "#263D2D"
+    palette.base: "#FFFFFF"
+    palette.alternateBase: "#EDF3EE"
     palette.highlight: "#347648"
+    palette.highlightedText: "#FFFFFF"
 
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 20
-        spacing: 12
+        spacing: 14
 
-        RowLayout {
+        // Уведомления приложения
+        StatusNotice {
+            message: backend.message
+            isError: backend.hasError
             Layout.fillWidth: true
-            Label {
-                text: "АгроУчёт"
-                color: "#21452d"
-                font.pixelSize: 26
-                font.bold: true
+        }
+
+        // Навигация по разделам
+        TabBar {
+            id: tabs
+            objectName: "navigationTabs"
+
+            Layout.fillWidth: true
+            Layout.preferredHeight: 48
+
+            spacing: 8
+
+            background: Rectangle {
+                color: "transparent"
             }
-            Item { Layout.fillWidth: true }
-            TabBar {
-                id: tabs
-                objectName: "navigationTabs"
-                Layout.preferredWidth: 350
-                TabButton { text: "Каталог"; objectName: "catalogTab" }
-                TabButton { text: "ТО"; objectName: "maintenanceTab" }
-                TabButton { text: "Аналитика"; objectName: "analyticsTab" }
+
+            TabButton {
+                text: "Каталог техники"
+                objectName: "catalogTab"
+
+                background: Rectangle {
+                    radius: 8
+
+                    color: parent.checked
+                        ? "#DCEBDD"
+                        : "#E8F0E9"
+
+                    border.color: parent.checked
+                        ? "#285C3B"
+                        : "#C5D8C8"
+
+                    border.width: parent.checked ? 2 : 1
+                }
+
+                contentItem: Text {
+                    text: parent.text
+
+                    color: parent.checked
+                        ? "#21452D"
+                        : "#526B58"
+
+                    font.pixelSize: 14
+                    font.bold: parent.checked
+
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
+            }
+
+            TabButton {
+                text: "Техническое обслуживание"
+                objectName: "maintenanceTab"
+
+                background: Rectangle {
+                    radius: 8
+
+                    color: parent.checked
+                        ? "#DCEBDD"
+                        : "#E8F0E9"
+
+                    border.color: parent.checked
+                        ? "#285C3B"
+                        : "#C5D8C8"
+
+                    border.width: parent.checked ? 2 : 1
+                }
+
+                contentItem: Text {
+                    text: parent.text
+
+                    color: parent.checked
+                        ? "#21452D"
+                        : "#526B58"
+
+                    font.pixelSize: 14
+                    font.bold: parent.checked
+
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
+            }
+
+            TabButton {
+                text: "Аналитика"
+                objectName: "analyticsTab"
+
+                background: Rectangle {
+                    radius: 8
+
+                    color: parent.checked
+                        ? "#DCEBDD"
+                        : "#E8F0E9"
+
+                    border.color: parent.checked
+                        ? "#285C3B"
+                        : "#C5D8C8"
+
+                    border.width: parent.checked ? 2 : 1
+                }
+
+                contentItem: Text {
+                    text: parent.text
+
+                    color: parent.checked
+                        ? "#21452D"
+                        : "#526B58"
+
+                    font.pixelSize: 14
+                    font.bold: parent.checked
+
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
             }
         }
 
-        StatusNotice { message: backend.message; isError: backend.hasError }
-
+        // Основные страницы
         StackLayout {
             objectName: "pageStack"
+
             currentIndex: tabs.currentIndex
+
             Layout.fillWidth: true
             Layout.fillHeight: true
+
             CatalogPage {}
             MaintenancePage {}
             AnalyticsPage {}
