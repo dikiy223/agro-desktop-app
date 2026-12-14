@@ -101,22 +101,6 @@ Item {
             Button {
                 objectName: "addEquipmentButton"
                 text: "+ Добавить технику"
-
-                contentItem: Text {
-                    text: parent.text
-                    color: "#FFFFFF"
-                    font.pixelSize: 13
-                    font.bold: true
-                    horizontalAlignment: Text.AlignHCenter
-                    verticalAlignment: Text.AlignVCenter
-                }
-
-                background: Rectangle {
-                    radius: 7
-                    color: parent.down ? "#21452D" :
-                           parent.hovered ? "#347648" : "#285C3B"
-                }
-
                 onClicked: page.openEditor(null)
             }
         }
